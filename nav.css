@@ -1,0 +1,1430 @@
+:root {
+    --primary-pink: #e8537a;
+    --primary-hover: #d44268;
+
+    --bg-pink: #fbf0f3;
+    --card-bg: #ffffff;
+
+    --text-dark: #231d20;
+    --text-nav: #5c5357;
+    --text-muted: #8c8286;
+
+    --border-color: #f1e6e9;
+
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', Arial, sans-serif;
+}
+
+
+/* =========================================================
+   NAVBAR RESET
+========================================================= */
+
+.navbar,
+.navbar *,
+.navbar *::before,
+.navbar *::after {
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   MAIN NAVBAR
+========================================================= */
+
+.navbar {
+    width: 100%;
+    min-height: 65px;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+
+    margin: 0 !important;
+    padding: 0.8rem 2.5rem !important;
+
+    background: rgba(255, 255, 255, 0.97) !important;
+
+    border: 0;
+    border-bottom: 1px solid rgba(232, 83, 122, 0.12);
+
+    position: sticky !important;
+    top: 0;
+
+    z-index: 1030;
+
+    font-family: var(--font-sans) !important;
+    font-size: 16px;
+    line-height: 1.5;
+
+    flex-wrap: nowrap !important;
+
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+}
+
+
+/* =========================================================
+   BRAND
+========================================================= */
+
+.navbar .brand-logo {
+    display: inline-block;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    font-family: var(--font-serif) !important;
+    font-size: 1.8rem !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+
+    color: var(--text-dark) !important;
+
+    text-decoration: none !important;
+
+    white-space: nowrap;
+
+    transition:
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.navbar .brand-logo:hover {
+    color: var(--text-dark) !important;
+    transform: scale(1.03);
+}
+
+
+/* =========================================================
+   NAV MENU WRAPPER
+========================================================= */
+
+.navbar .nav-menu-wrapper {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    flex: 1 1 auto;
+
+    min-width: 0;
+
+    margin-left: 2rem;
+}
+
+
+/* =========================================================
+   MAIN NAVIGATION
+========================================================= */
+
+.navbar .nav-links {
+    display: flex !important;
+
+    align-items: center !important;
+    justify-content: center;
+
+    gap: 1.5rem;
+
+    list-style: none !important;
+
+    margin: 0 auto !important;
+    padding: 0 !important;
+}
+
+.navbar .nav-links li {
+    position: relative;
+
+    list-style: none !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+
+/* =========================================================
+   NAVIGATION LINKS
+========================================================= */
+
+.navbar .nav-links a,
+.navbar .dropdown-trigger {
+    display: inline-flex;
+
+    align-items: center;
+
+    position: relative;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    font-family: var(--font-sans) !important;
+    font-size: 0.92rem !important;
+    font-weight: 500 !important;
+    line-height: 1.5 !important;
+
+    color: var(--text-nav) !important;
+
+    background: transparent !important;
+
+    border: none !important;
+
+    text-decoration: none !important;
+
+    white-space: nowrap;
+
+    font-synthesis: none;
+
+    transition:
+        color 0.2s ease,
+        font-weight 0.2s ease;
+}
+
+
+/* =========================================================
+   NAV HOVER
+========================================================= */
+
+.navbar .nav-links a:hover,
+.navbar .dropdown-trigger:hover {
+    color: var(--primary-pink) !important;
+}
+
+
+/* =========================================================
+   ACTIVE NAV LINK
+========================================================= */
+
+.navbar .nav-links a.active {
+    color: var(--primary-pink) !important;
+    font-weight: 700 !important;
+}
+
+
+/* =========================================================
+   ACTIVE UNDERLINE
+========================================================= */
+
+.navbar .nav-links a.active::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    right: 0;
+
+    bottom: -8px;
+
+    width: 100%;
+    height: 2px;
+
+    display: block;
+
+    background: var(--primary-pink);
+
+    border-radius: 999px;
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   DROPDOWN CONTAINER
+========================================================= */
+
+.navbar .dropdown {
+    position: relative;
+}
+
+
+/* =========================================================
+   DROPDOWN TRIGGERS
+   IMPORTANT:
+   Profile and Explore are NOT clickable.
+========================================================= */
+
+.navbar .dropdown-trigger,
+.navbar .user-dropdown .btn-profile {
+    cursor: default !important;
+
+    user-select: none !important;
+
+    pointer-events: auto !important;
+}
+
+
+/* =========================================================
+   GENERAL DROPDOWN MENU
+========================================================= */
+
+.navbar .dropdown-menu {
+    display: none;
+
+    position: absolute;
+
+    top: calc(100% + 0.7rem);
+
+    left: 0;
+
+    min-width: 180px;
+
+    width: max-content;
+
+    max-width: calc(100vw - 2rem);
+
+    margin: 0 !important;
+
+    padding: 0.5rem 0 !important;
+
+    background: var(--card-bg) !important;
+
+    border: 1px solid var(--border-color) !important;
+
+    border-radius: 12px !important;
+
+    box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.08) !important;
+
+    list-style: none !important;
+
+    z-index: 1040;
+
+    overflow: hidden;
+
+    transform: none !important;
+}
+
+
+/* =========================================================
+   IMPORTANT:
+   INVISIBLE HOVER BRIDGE
+
+   This prevents dropdown from disappearing when
+   moving mouse from the trigger to the dropdown.
+========================================================= */
+
+.navbar .dropdown::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+
+    right: 0;
+
+    top: 100%;
+
+    height: 0.7rem;
+
+    background: transparent;
+
+    pointer-events: auto;
+}
+
+
+/* =========================================================
+   EXPLORE DROPDOWN
+========================================================= */
+
+.navbar .nav-links .dropdown > .dropdown-menu {
+    left: 0;
+
+    right: auto;
+}
+
+
+/* =========================================================
+   PROFILE DROPDOWN
+========================================================= */
+
+.navbar .nav-right .user-dropdown {
+    position: relative;
+}
+
+
+/*
+   Profile dropdown is aligned to the
+   RIGHT side of the profile button.
+*/
+
+.navbar .nav-right .user-dropdown > .dropdown-menu {
+    top: calc(100% + 0.7rem) !important;
+
+    left: auto !important;
+
+    right: 0 !important;
+
+    width: 280px !important;
+
+    min-width: 280px !important;
+
+    max-width: calc(100vw - 2rem) !important;
+
+    margin: 0 !important;
+
+    padding: 0.5rem 0 !important;
+
+    background: #ffffff !important;
+
+    border: 1px solid var(--border-color) !important;
+
+    border-radius: 12px !important;
+
+    box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.08) !important;
+
+    overflow: hidden !important;
+
+    z-index: 1040 !important;
+}
+
+
+/* =========================================================
+   DESKTOP HOVER
+   EXPLORE + PROFILE
+========================================================= */
+
+@media (min-width: 993px) {
+
+    /*
+       EXPLORE
+    */
+
+    .navbar .nav-links .dropdown:hover > .dropdown-menu {
+        display: block !important;
+    }
+
+
+    /*
+       PROFILE
+
+       Hover anywhere over the profile container
+       opens the dropdown.
+    */
+
+    .navbar .nav-right .user-dropdown:hover > .dropdown-menu {
+        display: block !important;
+    }
+}
+
+
+/* =========================================================
+   DROPDOWN LIST ITEMS
+========================================================= */
+
+.navbar .dropdown-menu li {
+    list-style: none !important;
+
+    margin: 0 !important;
+
+    padding: 0 !important;
+}
+
+
+/* =========================================================
+   DROPDOWN LINKS
+========================================================= */
+
+.navbar .dropdown-menu a {
+    display: flex !important;
+
+    align-items: center;
+
+    width: 100%;
+
+    gap: 0.5rem;
+
+    margin: 0 !important;
+
+    padding: 0.7rem 1.2rem !important;
+
+    font-family: var(--font-sans) !important;
+
+    font-size: 0.88rem !important;
+
+    font-weight: 500 !important;
+
+    line-height: 1.5 !important;
+
+    color: var(--text-dark) !important;
+
+    background: transparent !important;
+
+    border: none !important;
+
+    text-decoration: none !important;
+
+    white-space: nowrap;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+
+/* =========================================================
+   DROPDOWN LINK HOVER
+========================================================= */
+
+.navbar .dropdown-menu a:hover {
+    color: var(--primary-pink) !important;
+
+    background: var(--bg-pink) !important;
+}
+
+
+/* =========================================================
+   DROPDOWN ACTIVE
+========================================================= */
+
+.navbar .dropdown-menu a.active {
+    color: var(--primary-pink) !important;
+
+    background: var(--bg-pink) !important;
+
+    font-weight: 600 !important;
+}
+
+
+/* =========================================================
+   PROFILE USER INFORMATION
+========================================================= */
+
+.navbar .user-dropdown .dropdown-info {
+    display: block;
+
+    width: 100% !important;
+
+    min-width: 0 !important;
+
+    margin: 0 !important;
+
+    padding:
+        0.9rem
+        1.2rem
+        0.85rem
+        1.2rem !important;
+
+    border-bottom:
+        1px solid
+        var(--border-color);
+
+    overflow: hidden !important;
+
+    box-sizing: border-box !important;
+}
+
+
+/* =========================================================
+   USER NAME
+========================================================= */
+
+.navbar .user-dropdown .dropdown-info strong {
+    display: block;
+
+    width: 100%;
+
+    margin: 0;
+
+    color: var(--text-dark);
+
+    font-family: var(--font-sans);
+
+    font-size: 0.9rem;
+
+    font-weight: 700;
+
+    line-height: 1.4;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+
+/* =========================================================
+   USER EMAIL
+========================================================= */
+
+.navbar .user-dropdown .dropdown-info > span {
+    display: block;
+
+    width: 100%;
+
+    margin-top: 3px;
+
+    color: var(--text-muted);
+
+    font-family: var(--font-sans);
+
+    font-size: 0.78rem;
+
+    font-weight: 400;
+
+    line-height: 1.4;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+
+/* =========================================================
+   BODY TYPE
+========================================================= */
+
+.navbar .user-dropdown .dropdown-info .user-body-tag {
+    display: block;
+
+    width: 100%;
+
+    margin-top: 5px;
+
+    color: var(--primary-pink) !important;
+
+    font-family: var(--font-sans);
+
+    font-size: 0.8rem;
+
+    font-weight: 600;
+
+    line-height: 1.4;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+
+/* =========================================================
+   PROFILE DROPDOWN LINKS
+========================================================= */
+
+.navbar .user-dropdown .dropdown-menu > li > a {
+    display: flex !important;
+
+    align-items: center;
+
+    width: 100%;
+
+    min-height: 44px;
+
+    margin: 0 !important;
+
+    padding:
+        0.65rem
+        1.2rem !important;
+
+    font-size: 0.88rem !important;
+
+    font-weight: 500 !important;
+
+    line-height: 1.5 !important;
+
+    color: var(--text-dark) !important;
+
+    background: transparent !important;
+
+    text-decoration: none !important;
+
+    white-space: nowrap;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+
+/* =========================================================
+   PROFILE LINK HOVER
+========================================================= */
+
+.navbar .user-dropdown .dropdown-menu > li > a:hover {
+    color: var(--primary-pink) !important;
+
+    background: var(--bg-pink) !important;
+}
+
+
+/* =========================================================
+   PROFILE LINK ACTIVE
+========================================================= */
+
+.navbar .user-dropdown .dropdown-menu > li > a.active {
+    color: var(--primary-pink) !important;
+
+    background: var(--bg-pink) !important;
+
+    font-weight: 600 !important;
+}
+
+
+/* =========================================================
+   RIGHT NAVIGATION
+========================================================= */
+
+.navbar .nav-right {
+    display: flex !important;
+
+    align-items: center !important;
+
+    gap: 1rem;
+
+    flex-shrink: 0;
+}
+
+
+/* =========================================================
+   PROFILE BUTTON
+========================================================= */
+
+.navbar .btn-profile {
+    display: inline-flex !important;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 0.4rem;
+
+    margin: 0 !important;
+
+    padding:
+        0.5rem
+        1.2rem !important;
+
+    border: none !important;
+
+    border-radius: 50px !important;
+
+    background-color:
+        var(--primary-pink) !important;
+
+    color: #ffffff !important;
+
+    font-family:
+        var(--font-sans) !important;
+
+    font-size: 0.88rem !important;
+
+    font-weight: 600 !important;
+
+    line-height: 1.5 !important;
+
+    text-decoration: none !important;
+
+    white-space: nowrap;
+
+    font-synthesis: none;
+
+    box-shadow:
+        0 4px 12px rgba(232, 83, 122, 0.2);
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+/* =========================================================
+   PROFILE HOVER
+========================================================= */
+
+.navbar .user-dropdown:hover .btn-profile {
+    background-color:
+        var(--primary-hover) !important;
+
+    color: #ffffff !important;
+
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 6px 15px rgba(232, 83, 122, 0.25);
+}
+
+
+/* =========================================================
+   PROFILE ACTIVE
+========================================================= */
+
+.navbar .btn-profile.active {
+    background-color:
+        var(--primary-hover) !important;
+
+    color: #ffffff !important;
+}
+
+
+/* =========================================================
+   PROFILE ARROW
+========================================================= */
+
+.navbar .profile-arrow {
+    font-size: 0.8rem !important;
+
+    line-height: 1;
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   JOIN FREE BUTTON
+========================================================= */
+
+.navbar .btn-join-free {
+    display: inline-flex !important;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 0.4rem;
+
+    margin: 0 !important;
+
+    padding:
+        0.5rem
+        1.2rem !important;
+
+    border: none !important;
+
+    border-radius: 50px !important;
+
+    background-color:
+        var(--primary-pink) !important;
+
+    color: #ffffff !important;
+
+    font-family:
+        var(--font-sans) !important;
+
+    font-size: 0.88rem !important;
+
+    font-weight: 600 !important;
+
+    line-height: 1.5 !important;
+
+    text-decoration: none !important;
+
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    font-synthesis: none;
+
+    box-shadow:
+        0 4px 12px rgba(232, 83, 122, 0.2);
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+/* =========================================================
+   JOIN FREE HOVER
+========================================================= */
+
+.navbar .btn-join-free:hover {
+    background-color:
+        var(--primary-hover) !important;
+
+    color: #ffffff !important;
+
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 6px 15px rgba(232, 83, 122, 0.25);
+}
+
+
+/* =========================================================
+   LOGIN
+========================================================= */
+
+.navbar .btn-login {
+    display: inline-block;
+
+    margin: 0 !important;
+
+    padding: 0 !important;
+
+    color: var(--text-nav) !important;
+
+    background: transparent !important;
+
+    border: none !important;
+
+    font-family:
+        var(--font-sans) !important;
+
+    font-size: 0.9rem !important;
+
+    font-weight: 600 !important;
+
+    line-height: 1.5 !important;
+
+    text-decoration: none !important;
+
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition: color 0.2s ease;
+}
+
+
+/* =========================================================
+   LOGIN HOVER / ACTIVE
+========================================================= */
+
+.navbar .btn-login:hover,
+.navbar .btn-login.active {
+    color:
+        var(--primary-pink) !important;
+}
+
+
+/* =========================================================
+   LOGOUT
+========================================================= */
+
+.navbar .btn-logout {
+    display: inline-block;
+
+    margin: 0 !important;
+
+    padding: 0 !important;
+
+    color: var(--text-muted) !important;
+
+    background: transparent !important;
+
+    border: none !important;
+
+    font-family:
+        var(--font-sans) !important;
+
+    font-size: 0.9rem !important;
+
+    font-weight: 600 !important;
+
+    line-height: 1.5 !important;
+
+    text-decoration: none !important;
+
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition: color 0.2s ease;
+}
+
+
+/* =========================================================
+   LOGOUT HOVER
+========================================================= */
+
+.navbar .btn-logout:hover {
+    color: #d93856 !important;
+}
+
+
+/* =========================================================
+   MOBILE MENU BUTTON
+========================================================= */
+
+.navbar .mobile-menu-btn {
+    display: none;
+
+    margin: 0 !important;
+
+    padding: 0.2rem !important;
+
+    background: transparent !important;
+
+    border: none !important;
+
+    color: var(--text-dark) !important;
+
+    font-size: 1.8rem !important;
+
+    line-height: 1 !important;
+
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   MOBILE LOGOUT
+========================================================= */
+
+.mobile-only-logout {
+    display: none;
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 992px) {
+
+    /* =====================================================
+       NAVBAR
+    ===================================================== */
+
+    .navbar {
+        padding:
+            0.8rem
+            1.5rem !important;
+    }
+
+
+    /* =====================================================
+       MOBILE MENU BUTTON
+    ===================================================== */
+
+    .navbar .mobile-menu-btn {
+        display: block !important;
+
+        margin-left: auto !important;
+    }
+
+
+    /* =====================================================
+       MOBILE MENU
+    ===================================================== */
+
+    .navbar .nav-menu-wrapper {
+        display: none !important;
+
+        position: absolute;
+
+        top: 100%;
+
+        left: 0;
+        right: 0;
+
+        width: 100%;
+
+        margin: 0 !important;
+
+        padding: 1.5rem !important;
+
+        flex-direction: column !important;
+
+        align-items: stretch !important;
+
+        background: #ffffff !important;
+
+        border-bottom:
+            1px solid var(--border-color);
+
+        box-shadow:
+            0 15px 30px rgba(0, 0, 0, 0.1);
+
+        max-height: 85vh;
+
+        overflow-y: auto;
+
+        z-index: 1029;
+    }
+
+
+    /* =====================================================
+       OPEN MOBILE MENU
+    ===================================================== */
+
+    .navbar .nav-menu-wrapper.active {
+        display: flex !important;
+    }
+
+
+    /* =====================================================
+       MOBILE NAV LINKS
+    ===================================================== */
+
+    .navbar .nav-links {
+        display: flex !important;
+
+        flex-direction: column !important;
+
+        align-items: flex-start !important;
+
+        justify-content: flex-start;
+
+        width: 100%;
+
+        gap: 1.5rem;
+
+        margin: 0 !important;
+    }
+
+
+    .navbar .nav-links li {
+        width: 100%;
+    }
+
+
+    /* =====================================================
+       MOBILE LINKS
+    ===================================================== */
+
+    .navbar .nav-links a,
+    .navbar .dropdown-trigger {
+        display: flex !important;
+
+        align-items: center;
+
+        width: 100%;
+
+        font-size: 0.92rem !important;
+    }
+
+
+    /* =====================================================
+       MOBILE ACTIVE
+    ===================================================== */
+
+    .navbar .nav-links a.active {
+        color: var(--primary-pink) !important;
+
+        font-weight: 700 !important;
+    }
+
+
+    /* =====================================================
+       REMOVE UNDERLINE
+    ===================================================== */
+
+    .navbar .nav-links a.active::after {
+        display: none !important;
+    }
+
+
+    /* =====================================================
+       MOBILE DROPDOWN RESET
+    ===================================================== */
+
+    .navbar .dropdown-menu,
+    .navbar .nav-right .user-dropdown > .dropdown-menu {
+
+        position: static !important;
+
+        top: auto !important;
+
+        left: auto !important;
+
+        right: auto !important;
+
+        display: none;
+
+        width: 100% !important;
+
+        min-width: 0 !important;
+
+        max-width: 100% !important;
+
+        margin-top: 0.5rem !important;
+
+        background:
+            var(--bg-pink) !important;
+
+        border: none !important;
+
+        border-radius: 12px !important;
+
+        box-shadow: none !important;
+
+        overflow: hidden;
+    }
+
+
+    /* =====================================================
+       REMOVE DESKTOP HOVER BRIDGE ON MOBILE
+    ===================================================== */
+
+    .navbar .dropdown::after {
+        display: none !important;
+    }
+
+
+    /* =====================================================
+       MOBILE DROPDOWN OPEN
+    ===================================================== */
+
+    .navbar .dropdown.show-mobile-dropdown > .dropdown-menu {
+        display: block !important;
+    }
+
+
+    /* =====================================================
+       MOBILE DROPDOWN LINKS
+    ===================================================== */
+
+    .navbar .dropdown-menu a {
+        width: 100%;
+
+        padding:
+            0.7rem
+            1.2rem !important;
+    }
+
+
+    /* =====================================================
+       MOBILE USER INFO
+    ===================================================== */
+
+    .navbar .user-dropdown .dropdown-info {
+        width: 100% !important;
+
+        padding:
+            0.8rem
+            1.2rem
+            0.9rem !important;
+
+        overflow: hidden;
+    }
+
+
+    /* =====================================================
+       MOBILE USER NAME
+    ===================================================== */
+
+    .navbar .user-dropdown .dropdown-info strong {
+        width: 100%;
+
+        white-space: normal;
+
+        overflow-wrap: anywhere;
+
+        word-break: break-word;
+
+        text-overflow: clip;
+    }
+
+
+    /* =====================================================
+       MOBILE USER EMAIL
+    ===================================================== */
+
+    .navbar .user-dropdown .dropdown-info > span {
+        width: 100%;
+
+        white-space: normal;
+
+        overflow-wrap: anywhere;
+
+        word-break: break-word;
+
+        text-overflow: clip;
+    }
+
+
+    /* =====================================================
+       MOBILE BODY TYPE
+    ===================================================== */
+
+    .navbar .user-dropdown .user-body-tag {
+        width: 100%;
+
+        white-space: normal;
+
+        overflow-wrap: anywhere;
+
+        word-break: break-word;
+
+        text-overflow: clip;
+    }
+
+
+    /* =====================================================
+       MOBILE RIGHT AREA
+    ===================================================== */
+
+    .navbar .nav-right {
+        display: flex !important;
+
+        flex-direction: column !important;
+
+        align-items: stretch !important;
+
+        width: 100%;
+
+        margin-top: 0.8rem;
+
+        padding-top: 1.2rem;
+
+        gap: 0.9rem;
+
+        border-top:
+            1px solid var(--border-color);
+    }
+
+
+    /* =====================================================
+       PROFILE CONTAINER
+    ===================================================== */
+
+    .navbar .nav-right .user-dropdown {
+        width: 100%;
+    }
+
+
+    /* =====================================================
+       PROFILE BUTTON
+    ===================================================== */
+
+    .navbar .btn-profile {
+        width: 100%;
+
+        justify-content: flex-start;
+    }
+
+
+    /* =====================================================
+       PROFILE DROPDOWN MOBILE
+    ===================================================== */
+
+    .navbar .nav-right .user-dropdown > .dropdown-menu {
+        position: static !important;
+
+        width: 100% !important;
+
+        min-width: 0 !important;
+
+        max-width: 100% !important;
+
+        margin-top: 0.5rem !important;
+
+        border-radius: 12px !important;
+
+        box-shadow: none !important;
+    }
+
+
+    /* =====================================================
+       LOGIN
+    ===================================================== */
+
+    .navbar .btn-login {
+        width: 100%;
+
+        padding:
+            0.6rem
+            1.2rem !important;
+
+        border-radius: 50px;
+
+        text-align: center;
+
+        background:
+            var(--bg-pink) !important;
+    }
+
+
+    /* =====================================================
+       JOIN FREE
+    ===================================================== */
+
+    .navbar .btn-join-free {
+        width: 100%;
+
+        padding:
+            0.6rem
+            1.2rem !important;
+    }
+
+
+    /* =====================================================
+       DESKTOP LOGOUT HIDDEN
+    ===================================================== */
+
+    .navbar .desktop-only {
+        display: none !important;
+    }
+
+
+    /* =====================================================
+       MOBILE LOGOUT
+    ===================================================== */
+
+    .navbar .mobile-only-logout {
+        display: block;
+    }
+
+
+    .navbar .logout-mobile-link {
+        color: #d93856 !important;
+    }
+}
+
+.site-footer {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    color: var(--text-muted, #8c8286);
+    font-size: 0.9rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+@media (max-width: 768px) {
+    .site-footer {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 576px) {
+
+    .navbar {
+        padding:
+            0.75rem
+            1rem !important;
+    }
+
+
+    .navbar .brand-logo {
+        font-size: 1.6rem !important;
+    }
+
+
+    .navbar .mobile-menu-btn {
+        font-size: 1.6rem !important;
+    }
+
+
+    .navbar .nav-menu-wrapper {
+        padding: 1.2rem !important;
+    }
+
+
+    .navbar .nav-links {
+        gap: 1.6rem;
+    }
+
+
+    .navbar .nav-right {
+        margin-top: 1rem;
+
+        padding-top: 1.3rem;
+    }
+}
+
